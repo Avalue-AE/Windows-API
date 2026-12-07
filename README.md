@@ -1,6 +1,6 @@
 # Windows API
-Version: 3.00.06.16  
-Release Date: 2026/09/18  
+Version: 3.00.06.18  
+Release Date: 2026/12/07  
 
 Access and control Avalue product features.
 - [API](https://github.com/Avalue-AE/Windows-API/releases/download/Windows-API/API.zip)  
@@ -211,6 +211,14 @@ Complete functional applications built with the API.
 
 - **Wildcat Lake**
   - ECM-WCL(EPC-WCL)
+
+- **Nova Lake**
+  - **NVL-S**
+
+    | Model | WDT | GPIO | HWM | LCD |
+    |:---|:---:|:---:|:---:|:---:|
+    | EAX-W980P | ✓ | ✓ | ✓ |  |
+    | EPI-NVLS | ✓ | ✓ | ✓ | ✓ |
 
 - **Zhaoxin**
   - **KX-6000**
