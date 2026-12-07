@@ -23,21 +23,43 @@ EXPORT unsigned long AvalueAPI_Read(ACCESS access, RWSIZE size, unsigned long co
 EXPORT bool AvalueAPI_Write(ACCESS access, RWSIZE size, unsigned long command, unsigned long data);
 #pragma endregion
 
-#pragma region Info
-enum class PWR
+#pragma region INFO
+typedef enum
 {
-	NA = -1, AT, ATX
-};
+	PWR_NA = -1, PWR_AT, PWR_ATX
+} PWR;
 
-struct Disk
+typedef struct VOLUME
 {
 	wchar_t* Letter;
+	wchar_t* Label;
+	wchar_t* FileSystem;
+
+	unsigned long long Size;
+	unsigned long long FreeSpace;
+} VOLUME;
+
+typedef struct DISK
+{
+	wchar_t* Model;
+	wchar_t* DeviceID;
+	wchar_t* SerialNumber;
+	wchar_t* FirmwareVersion;
+
+	wchar_t* MediaType;
+	wchar_t* InterfaceType;
+
+	unsigned long long Size;
+
 	int Health;
 	int Temperature;
 	int PowerCycles;
-	int	PowerOnHours;
-	int	UnsafeShutdowns;
-};
+	int PowerOnHours;
+	int UnsafeShutdowns;
+
+	int VolumeCount;
+	VOLUME* Volumes;
+} DISK;
 
 EXPORT wchar_t* DMI_SystemManufacturer();
 EXPORT wchar_t* DMI_SystemProduct();
@@ -49,13 +71,24 @@ EXPORT wchar_t* Manufacturer();
 EXPORT wchar_t* Motherboard();
 EXPORT wchar_t* BIOS_Version();
 EXPORT wchar_t* EC_Version();
+EXPORT wchar_t* __stdcall NPU_Version();
+EXPORT wchar_t* __stdcall IPMI_DeviceIP();
+EXPORT wchar_t* __stdcall IPMI_DeviceMAC();
 EXPORT wchar_t* CPU_Name();
 EXPORT wchar_t* CPU_Identifier();
 EXPORT unsigned long CPU_Microcode();
 EXPORT bool CPU_Check();
 EXPORT PWR PowerMode();
+EXPORT long long __stdcall STATS_DurationS0();
+EXPORT bool __stdcall STATS_DurationClearS0();
+EXPORT int __stdcall STATS_CountTimesS0();
+EXPORT int __stdcall STATS_CountTimesS5();
+EXPORT int __stdcall STATS_CountTimesG3();
+EXPORT bool __stdcall STATS_CountTimesClearS0();
+EXPORT bool __stdcall STATS_CountTimesClearS5();
+EXPORT bool __stdcall STATS_CountTimesClearG3();
 EXPORT wchar_t** Network(int* size);
-EXPORT int __stdcall DiskList(Disk*& list);
+EXPORT int __stdcall Disks(DISK** list);
 #pragma endregion
 
 #pragma region Setting
